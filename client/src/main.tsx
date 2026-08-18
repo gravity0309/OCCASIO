@@ -70,7 +70,8 @@ const demoEvent: EventInput = {
 };
 
 const crisisOptions = ["Judge Cancelled", "Budget Cut by 20%", "Food Vendor Cancelled", "Venue Unavailable", "Speaker Cancelled", "Power Failure"];
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+const DEFAULT_API_BASE = import.meta.env.DEV ? "http://localhost:8000" : "https://occasio-backend-fuc1.onrender.com";
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE).replace(/\/$/, "");
 
 function money(value: number) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
@@ -100,7 +101,7 @@ function App() {
       setCrisis(null);
       setView("dashboard");
     } catch {
-      setError("Could not reach the backend. Start FastAPI on port 8000 and try again.");
+      setError("Could not reach the backend. Check the API URL and try again.");
     } finally {
       setLoadingPlan(false);
     }
