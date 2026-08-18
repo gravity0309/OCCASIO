@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Segoe UI, Arial, sans-serif;
+  color: #111111;
+  background: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #111111;
+  padding: 0.6rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.1);
+}
+
+.primary {
+  background: #111111;
+  color: #ffffff;
+}
+
+.secondary {
+  background: #ffffff;
+  color: #111111;
+}
+
+.subtle {
+  border-color: #deded8;
+  background: #f6f6f3;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #525252;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid #deded8;
+  background: #ffffff;
+  padding: 0.75rem 0.85rem;
+  color: #111111;
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.crisis-btn {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  border: 1px solid #deded8;
+  background: #ffffff;
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.crisis-btn:hover:not(:disabled) {
+  border-color: #111111;
+  background: #f6f6f3;
+}
